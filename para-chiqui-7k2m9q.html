@@ -57,7 +57,8 @@
     display:inline-block;opacity:0;filter:blur(14px);transform:translateY(18px) scale(1.15);
     animation:letra 1.3s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(1.5s + var(--i) * 75ms);
   }
-  h1 .espacio{display:inline-block;width:.28em}
+  h1 .palabra{display:inline-block;white-space:nowrap}
+  h1{text-wrap:balance;word-spacing:.12em}
   @keyframes letra{to{opacity:1;filter:blur(0);transform:none}}
   .linea{width:0;height:1px;margin:1.6rem auto 1.4rem;background:linear-gradient(90deg,transparent,var(--rosa),transparent);animation:trazo 1.8s ease 3.4s forwards}
   @keyframes trazo{to{width:min(220px,55vw)}}
@@ -79,7 +80,7 @@
   .btn:hover{background:rgba(212,84,122,.35);box-shadow:0 0 22px rgba(212,84,122,.45)}
   .btn:focus-visible,.nav button:focus-visible,#musica:focus-visible{outline:2px solid var(--rosa-fuerte);outline-offset:3px}
   #abrir{
-    position:absolute;z-index:6;left:50%;transform:translateX(-50%);
+    white-space:nowrap;position:absolute;z-index:6;left:50%;transform:translateX(-50%);
     bottom:calc(1.8rem + env(safe-area-inset-bottom,0px));opacity:0;animation:subeC 1.6s ease 5.8s forwards;
   }
   @keyframes subeC{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -168,6 +169,7 @@
   }
   #musica.sonando{box-shadow:0 0 18px rgba(212,84,122,.6);border-color:var(--rosa)}
 
+  @media (max-width:430px){.final{font-size:.8rem;letter-spacing:.2em;white-space:nowrap}}
   @media (prefers-reduced-motion:reduce){
     .page{transition-duration:.01s}
     .bg{animation:aparece 1s ease both}
@@ -232,7 +234,7 @@
       <div class="franja rev" style="--d:2"><img data-foto="trompita" alt="Nosotros haciendo trompita"></div>
       <p class="rev" style="--d:3">Agradezco tanto a la vida que nos haya puesto en el lugar correcto aquella noche en que nos conocimos, aquella noche en que, sin saberlo, ya estábamos destinados a estar juntos y que, sin pensarlo, terminaríamos siendo solo tú y yo.</p>
       <p class="rev" style="--d:4">Gracias por tu paciencia, mi amor, gracias por quedarte incluso en mis días más difíciles, en los días en los que a veces no me entiendes, porque eso me demuestra que tu amor por mí es el más puro y sincero.</p>
-      <p class="rev" style="--d:5">Hoy solo quiero decirte y recordarte que contigo todo se siente más bonito. Eres tú con quien quiero formar un futuro juntos, eres tú quien me hace querer detener el tiempo cuando estamos juntos, porque contigo lo quiero todo, pero sin ti no quiero nada.</p>
+      <p class="rev" style="--d:5">Hoy solo quiero decirte y recordarte que contigo todo se siente más bonito. Porque eres tú con quien quiero pasar el resto de mi vida, porque cuando estoy contigo quisiera detener el tiempo y quedarme para siempre en ese instante... simplemente te lo digo: contigo lo quiero todo, pero sin ti no quiero nada.</p>
     </div>
   </section>
 
@@ -279,11 +281,17 @@ document.querySelectorAll("img[data-foto]").forEach(i => i.src = CONFIG.fotos[i.
 /* Título letra por letra */
 const h1 = document.getElementById("titulo");
 let n = 0;
-CONFIG.titulo.split("").forEach(c => {
-  const s = document.createElement("span");
-  if (c === " ") s.className = "espacio";
-  else { s.className = "letra"; s.textContent = c; s.style.setProperty("--i", n++); }
-  h1.appendChild(s);
+const palabras = CONFIG.titulo.split(" ");
+palabras.forEach((w, wi) => {
+  const pal = document.createElement("span");
+  pal.className = "palabra";
+  Array.from(w).forEach(c => {
+    const s = document.createElement("span");
+    s.className = "letra"; s.textContent = c; s.style.setProperty("--i", n++);
+    pal.appendChild(s);
+  });
+  h1.appendChild(pal);
+  if (wi < palabras.length - 1) h1.appendChild(document.createTextNode(" "));
 });
 
 /* ---------- Libro ---------- */
